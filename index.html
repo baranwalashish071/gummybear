@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gummy Bear Café</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+  
+    html {
+      scroll-behavior: smooth;
+    }
+  
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #05070b;
+      color: #ffffff;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+  
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 24px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(5, 7, 11, 0.9);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(79, 209, 197, 0.18);
+    }
+  
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #4fd1c5 0%, #63b3ed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  
+    nav {
+      display: flex;
+      gap: 40px;
+    }
+  
+    nav a {
+      text-decoration: none;
+      color: #a0a0a0;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+  
+    nav a:hover {
+      color: #4fd1c5;
+    }
+  
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #4fd1c5, #63b3ed);
+      transition: width 0.3s ease;
+    }
+  
+    nav a:hover::after {
+      width: 100%;
+    }
+  
+    .reserve-btn {
+      padding: 12px 28px;
+      background: linear-gradient(135deg, #4fd1c5 0%, #63b3ed 100%);
+      color: #fff;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(79, 209, 197, 0.35);
+    }
+  
+    .reserve-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(79, 209, 197, 0.5);
+    }
+  
+    .hero {
+      margin-top: 30px;
+      padding: 140px 60px 100px;
+      text-align: center;
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+  
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(79, 209, 197, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  
+    .hero h1 {
+      font-size: 65px;
+      font-weight: 800;
+      letter-spacing: -3px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 0%, #4fd1c5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  
+    .hero p {
+      font-size: 20px;
+      color: #a0a0a0;
+      max-width: 650px;
+      margin: 0 auto 45px;
+      line-height: 1.7;
+    }
+  
+    .btn-primary {
+      display: inline-block;
+      padding: 18px 45px;
+      background: linear-gradient(135deg, #4fd1c5 0%, #63b3ed 100%);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 30px rgba(79, 209, 197, 0.35);
+    }
+  
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(79, 209, 197, 0.6);
+    }
+  
+    .hero-image {
+      margin-top: 50px;
+      width: 100%;
+      max-width: 1200px;
+      height: 550px;
+      border-radius: 24px;
+      object-fit: cover;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  
+    section {
+      padding: 120px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+  
+    .section-title {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 70px;
+      text-align: center;
+      background: linear-gradient(135deg, #ffffff 0%, #4fd1c5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 100px;
+      align-items: center;
+    }
+  
+    .about-content img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  
+    .about-text h3 {
+      font-size: 38px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+  
+    .about-text p {
+      color: #a0a0a0;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+  
+    .features {
+      background: linear-gradient(180deg, #05070b 0%, #02040a 100%);
+      padding: 120px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+  
+    .features::before {
+      content: '';
+      position: absolute;
+      top: -300px;
+      left: -300px;
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(circle, rgba(79, 209, 197, 0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+  
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+  
+    .feature-card {
+      padding: 45px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+    }
+  
+    .feature-card:hover {
+      transform: translateY(-8px);
+      background: rgba(79, 209, 197, 0.08);
+      border-color: rgba(79, 209, 197, 0.4);
+      box-shadow: 0 20px 50px rgba(79, 209, 197, 0.3);
+    }
+  
+    .feature-icon {
+      font-size: 42px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 4px 10px rgba(79, 209, 197, 0.4));
+    }
+  
+    .feature-card h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+  
+    .feature-card p {
+      color: #a0a0a0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  
+    /* --- QUICK MENU (modern horizontal cards) --- */
+  
+    .quick-menu {
+      background: radial-gradient(circle at top left, rgba(79, 209, 197, 0.18), transparent 55%),
+                  #05060b;
+      padding: 100px 60px;
+      text-align: left;
+    }
+  
+    .quick-menu-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+  
+    .quick-menu h2 {
+      font-size: 40px;
+      margin-bottom: 10px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      background: linear-gradient(135deg, #ffffff 0%, #4fd1c5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  
+    .quick-menu-inner > p {
+      color: #a0a0a0;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+  
+    .quick-menu-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      font-size: 13px;
+      color: #808080;
+    }
+  
+    .quick-menu-meta span {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+    }
+  
+    .quick-items {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: thin;
+    }
+  
+    .quick-items::-webkit-scrollbar {
+      height: 6px;
+    }
+  
+    .quick-items::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  
+    .quick-items::-webkit-scrollbar-thumb {
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+  
+    .quick-item {
+      min-width: 230px;
+      max-width: 260px;
+      background: radial-gradient(circle at top, rgba(79, 209, 197, 0.18), rgba(5, 7, 11, 0.95));
+      padding: 20px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 30px;
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+  
+    .quick-item:hover {
+      transform: translateY(-6px) translateZ(0);
+      border-color: rgba(79, 209, 197, 0.8);
+      box-shadow: 0 24px 60px rgba(79, 209, 197, 0.4);
+    }
+  
+    .quick-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+  
+    .quick-item-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+  
+    .quick-item-badge {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 5, 5, 0.7);
+      color: #b3e6ff;
+    }
+  
+    .quick-item-note {
+      font-size: 13px;
+      color: #a0a0a0;
+      margin-bottom: 16px;
+    }
+  
+    .quick-item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+  
+    .quick-item-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4fd1c5;
+    }
+  
+    .quick-item-tag {
+      font-size: 12px;
+      color: #f5f5f5;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+  
+    /* --- FULL MENU (premium tabbed layout) --- */
+  
+    .full-menu-section {
+      background: radial-gradient(circle at bottom right, rgba(79, 209, 197, 0.18), #05070b 55%);
+      padding: 120px 60px;
+    }
+  
+    .full-menu-section .section-title {
+      margin-bottom: 30px;
+    }
+  
+    .menu-intro {
+      max-width: 640px;
+      margin: 0 auto 40px;
+      text-align: center;
+      color: #a0a0a0;
+      font-size: 15px;
+    }
+  
+    .menu-tabs-wrapper {
+      max-width: 900px;
+      margin: 0 auto 24px;
+    }
+  
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  
+    .menu-tab {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: transparent;
+      color: #b0b0b0;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+  
+    .menu-tab span {
+      font-size: 12px;
+      display: block;
+      opacity: 0.8;
+      margin-top: 2px;
+    }
+  
+    .menu-tab.active {
+      background: radial-gradient(circle at top left, #4fd1c5, #63b3ed);
+      color: #050505;
+      box-shadow: 0 12px 30px rgba(79, 209, 197, 0.45);
+    }
+  
+    .menu-tab-select {
+      display: none;
+      width: 100%;
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 5, 5, 0.9);
+      color: #ffffff;
+      font-size: 14px;
+    }
+  
+    .menu-panels {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+  
+    .menu-panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+  
+    .menu-panel.active {
+      display: block;
+    }
+  
+    .menu-list {
+      background: rgba(5, 7, 11, 0.9);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, 0.75);
+      padding: 20px 26px;
+    }
+  
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      gap: 24px;
+    }
+  
+    .menu-row:last-child {
+      border-bottom: none;
+    }
+  
+    .menu-item-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+  
+    .menu-item-name {
+      font-weight: 500;
+      font-size: 17px;
+      color: #ffffff;
+    }
+  
+    .menu-item-tags {
+      font-size: 12px;
+      color: #9decf5;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  
+    .menu-item-desc {
+      font-size: 13px;
+      color: #909090;
+    }
+  
+    .menu-item-price {
+      font-weight: 700;
+      color: #4fd1c5;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+  
+    .menu-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: #808080;
+      text-align: right;
+    }
+  
+    /* Specials grid */
+  
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin-top: 10px;
+    }
+  
+    .special-card {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+  
+    .special-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(79, 209, 197, 0.7);
+      box-shadow: 0 24px 60px rgba(79, 209, 197, 0.4);
+    }
+  
+    .special-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+  
+    .special-body {
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+  
+    .special-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+  
+    .special-name {
+      font-size: 18px;
+      font-weight: 600;
+    }
+  
+    .special-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: #4fd1c5;
+    }
+  
+    .special-desc {
+      font-size: 14px;
+      color: #a0a0a0;
+    }
+  
+    .special-tag {
+      margin-top: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #b3e6ff;
+    }
+  
+    .reviews-section {
+      background: linear-gradient(180deg, #05070b 0%, #020309 100%);
+      color: #fff;
+      padding: 120px 60px;
+    }
+  
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+  
+    .review-card {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 38px;
+      border-radius: 20px;
+      transition: all 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  
+    .review-card:hover {
+      transform: translateY(-8px);
+      background: rgba(79, 209, 197, 0.09);
+      border-color: rgba(79, 209, 197, 0.4);
+      box-shadow: 0 20px 50px rgba(79, 209, 197, 0.3);
+    }
+  
+    .review-stars {
+      color: #ffd700;
+      margin-bottom: 20px;
+      font-size: 22px;
+      filter: drop-shadow(0 2px 8px rgba(255, 215, 0, 0.3));
+    }
+  
+    .review-text {
+      color: #c0c0c0;
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+  
+    .review-author {
+      font-weight: 700;
+      font-size: 17px;
+      color: #ffffff;
+    }
+  
+    .review-date {
+      color: #808080;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+  
+    footer {
+      background: #020308;
+      color: #fff;
+      padding: 100px 60px 50px;
+      border-top: 1px solid rgba(79, 209, 197, 0.2);
+    }
+  
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 70px;
+      margin-bottom: 50px;
+    }
+  
+    .footer-section h4 {
+      font-size: 18px;
+      margin-bottom: 24px;
+      font-weight: 700;
+      color: #4fd1c5;
+    }
+  
+    .footer-section a {
+      display: block;
+      color: #808080;
+      text-decoration: none;
+      margin-bottom: 12px;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+  
+    .footer-section a:hover {
+      color: #4fd1c5;
+      padding-left: 5px;
+    }
+  
+    .footer-section p {
+      color: #808080;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+  
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 50px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      text-align: center;
+      color: #606060;
+      font-size: 14px;
+    }
+  
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 48px;
+      }
+  
+      .about-content,
+      .features-grid,
+      .footer-content,
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+  
+      header {
+        padding: 20px 30px;
+      }
+  
+      section {
+        padding: 80px 30px;
+      }
+  
+      nav {
+        display: none;
+      }
+  
+      .quick-menu {
+        padding: 70px 24px;
+      }
+  
+      .quick-items {
+        gap: 14px;
+      }
+  
+      .quick-item {
+        min-width: 200px;
+      }
+  
+      .full-menu-section {
+        padding: 80px 24px;
+      }
+  
+      .menu-tabs {
+        display: none;
+      }
+  
+      .menu-tab-select {
+        display: block;
+      }
+  
+      .specials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  
+    @media (max-width: 480px) {
+      .hero {
+        padding: 110px 24px 70px;
+      }
+  
+      .hero-image {
+        height: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐻 Gummy Bear Café</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#reserve" class="reserve-btn">Reserve</a>
+</header>
+
+<section class="hero" id="home">
+  <h1>Where Sweet Moments Meet Creative Ideas</h1>
+  <p>Your minimalist sanctuary for premium coffee, focused work, and delightful gummy-inspired treats in the heart of Bettiah.</p>
+  <a href="#menu" class="btn-primary">Explore Menu</a>
+  <img class="hero-image" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1200&q=80" alt="Café Interior" />
+</section>
+
+<section id="about">
+  <h2 class="section-title">About Us</h2>
+  <div class="about-content">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee Making" />
+    <div class="about-text">
+      <h3>A Modern Space for Creators</h3>
+      <p>Gummy Bear Café blends premium coffee culture with a playful spirit. We've designed every corner to inspire productivity while maintaining the warmth and comfort you deserve. Our space is where professionals meet, ideas flow, and every cup tells a story.</p>
+    </div>
+  </div>
+</section>
+
+<div class="features">
+  <h2 class="section-title">Why Choose Us</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">☕</div>
+      <h3>Artisan Coffee</h3>
+      <p>Single-origin beans carefully roasted and brewed to perfection by expert baristas.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💡</div>
+      <h3>Creative Workspace</h3>
+      <p>High-speed WiFi, comfortable seating, and an atmosphere designed for focus.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🍰</div>
+      <h3>Unique Treats</h3>
+      <p>Signature gummy-inspired desserts and fresh pastries made daily.</p>
+    </div>
+  </div>
+</div>
+
+<section class="quick-menu">
+  <div class="quick-menu-inner">
+    <h2>Quick Menu Highlights</h2>
+    <p>Top-selling picks loved by our regulars — perfect when you don’t want to overthink your order.</p>
+    <div class="quick-menu-meta">
+      <span>Most ordered this week</span>
+      <span>Ready in under 5 minutes</span>
+    </div>
+
+    <div class="quick-items">
+      <article class="quick-item">
+        <div class="quick-item-header">
+          <div class="quick-item-name">Espresso</div>
+          <span class="quick-item-badge">Classic</span>
+        </div>
+        <p class="quick-item-note">Bold single-origin shot for a sharp caffeine kick.</p>
+        <div class="quick-item-footer">
+          <span class="quick-item-price">₹120</span>
+          <span class="quick-item-tag">Hot · Strong</span>
+        </div>
+      </article>
+
+      <article class="quick-item">
+        <div class="quick-item-header">
+          <div class="quick-item-name">Latte</div>
+          <span class="quick-item-badge">Customer Fav</span>
+        </div>
+        <p class="quick-item-note">Creamy and smooth, balanced perfectly with espresso.</p>
+        <div class="quick-item-footer">
+          <span class="quick-item-price">₹160</span>
+          <span class="quick-item-tag">Mild · Milky</span>
+        </div>
+      </article>
+
+      <article class="quick-item">
+        <div class="quick-item-header">
+          <div class="quick-item-name">Croissant</div>
+          <span class="quick-item-badge">Fresh Bake</span>
+        </div>
+        <p class="quick-item-note">Buttery, flaky layers baked in-house every morning.</p>
+        <div class="quick-item-footer">
+          <span class="quick-item-price">₹90</span>
+          <span class="quick-item-tag">Light Bite</span>
+        </div>
+      </article>
+
+      <article class="quick-item">
+        <div class="quick-item-header">
+          <div class="quick-item-name">Matcha Latte</div>
+          <span class="quick-item-badge">Signature</span>
+        </div>
+        <p class="quick-item-note">Earthy Japanese matcha with velvety steamed milk.</p>
+        <div class="quick-item-footer">
+          <span class="quick-item-price">₹200</span>
+          <span class="quick-item-tag">Calm Focus</span>
+        </div>
+      </article>
+
+      <article class="quick-item">
+        <div class="quick-item-header">
+          <div class="quick-item-name">French Toast</div>
+          <span class="quick-item-badge">Brunch</span>
+        </div>
+        <p class="quick-item-note">Soft brioche, maple drizzle, and a hint of cinnamon.</p>
+        <div class="quick-item-footer">
+          <span class="quick-item-price">₹180</span>
+          <span class="quick-item-tag">Sweet · Filling</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="full-menu-section" id="menu">
+  <h2 class="section-title">Complete Menu</h2>
+  <p class="menu-intro">
+    Dive into our full lineup of coffee, pastries, and gummy-inspired signatures — crafted for both workdays and slow weekends.
+  </p>
+
+  <div class="menu-tabs-wrapper">
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      <button class="menu-tab active" data-tab="coffee" role="tab" aria-selected="true">
+        Coffee Drinks
+        <span>Espresso-based classics & iced</span>
+      </button>
+      <button class="menu-tab" data-tab="pastries" role="tab" aria-selected="false">
+        Pastries
+        <span>Fresh bakes & small bites</span>
+      </button>
+      <button class="menu-tab" data-tab="specials" role="tab" aria-selected="false">
+        Gummy Specials
+        <span>House signatures</span>
+      </button>
+    </div>
+
+    <select class="menu-tab-select" aria-label="Select menu category">
+      <option value="coffee" selected>Coffee Drinks</option>
+      <option value="pastries">Pastries</option>
+      <option value="specials">Gummy Specials</option>
+    </select>
+  </div>
+
+  <div class="menu-panels">
+    <!-- Coffee panel -->
+    <div class="menu-panel active" data-tab-panel="coffee">
+      <div class="menu-list">
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Espresso</div>
+            <div class="menu-item-tags">Single Origin · Short</div>
+            <div class="menu-item-desc">Intense, concentrated shot of espresso with a rich crema.</div>
+          </div>
+          <div class="menu-item-price">₹70</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Americano</div>
+            <div class="menu-item-tags">Balanced · Long Black</div>
+            <div class="menu-item-desc">Espresso topped with hot water for a smooth, mellow profile.</div>
+          </div>
+          <div class="menu-item-price">₹90</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Latte</div>
+            <div class="menu-item-tags">Creamy · All-time Fav</div>
+            <div class="menu-item-desc">Silky steamed milk blended with a double shot of espresso.</div>
+          </div>
+          <div class="menu-item-price">₹120</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Cappuccino</div>
+            <div class="menu-item-tags">Foamy · Classic</div>
+            <div class="menu-item-desc">Equal parts espresso, steamed milk, and airy milk foam.</div>
+          </div>
+          <div class="menu-item-price">₹120</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Mocha</div>
+            <div class="menu-item-tags">Chocolate · Indulgent</div>
+            <div class="menu-item-desc">Espresso with dark chocolate and steamed milk, lightly sweetened.</div>
+          </div>
+          <div class="menu-item-price">₹140</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Iced Coffee</div>
+            <div class="menu-item-tags">Cold Brew Style</div>
+            <div class="menu-item-desc">Chilled coffee served over ice — clean, refreshing, and bright.</div>
+          </div>
+          <div class="menu-item-price">₹140</div>
+        </div>
+      </div>
+      <p class="menu-note">Oat, almond, and soy milk alternatives available on request.</p>
+    </div>
+
+    <!-- Pastries panel -->
+    <div class="menu-panel" data-tab-panel="pastries">
+      <div class="menu-list">
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Croissant</div>
+            <div class="menu-item-tags">Buttery · Flaky</div>
+            <div class="menu-item-desc">Classic French-style croissant with delicate, crisp layers.</div>
+          </div>
+          <div class="menu-item-price">₹80</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Muffin</div>
+            <div class="menu-item-tags">Rotating Flavours</div>
+            <div class="menu-item-desc">Soft, moist muffins — flavours like blueberry, chocolate, and banana.</div>
+          </div>
+          <div class="menu-item-price">₹60</div>
+        </div>
+
+        <div class="menu-row">
+          <div class="menu-item-main">
+            <div class="menu-item-name">Cookie</div>
+            <div class="menu-item-tags">Chewy · Fresh Bake</div>
+            <div class="menu-item-desc">House-baked cookies with gooey centres and crisp edges.</div>
+          </div>
+          <div class="menu-item-price">₹30</div>
+        </div>
+      </div>
+      <p class="menu-note">All pastries are baked in small batches through the day for maximum freshness.</p>
+    </div>
+
+    <!-- Specials panel -->
+    <div class="menu-panel" data-tab-panel="specials">
+      <div class="specials-grid">
+        <article class="special-card">
+          <img src="https://images.unsplash.com/photo-1517487881594-2787fef5ebf7?w=400&q=80" alt="Gummy Latte" />
+          <div class="special-body">
+            <div class="special-topline">
+              <div class="special-name">Gummy Latte</div>
+              <div class="special-price">₹220</div>
+            </div>
+            <p class="special-desc">
+              Smooth espresso with our signature gummy-infused syrup and velvety steamed milk.
+            </p>
+            <div class="special-tag">House Signature · Limited Batch</div>
+          </div>
+        </article>
+
+        <article class="special-card">
+          <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&q=80" alt="Bear Shake" />
+          <div class="special-body">
+            <div class="special-topline">
+              <div class="special-name">Bear Shake</div>
+              <div class="special-price">₹260</div>
+            </div>
+            <p class="special-desc">
+              Creamy milkshake topped with house-made gummy bears and whipped cream.
+            </p>
+            <div class="special-tag">Playful · Crowd Favourite</div>
+          </div>
+        </article>
+
+        <article class="special-card">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt="Honey Donut" />
+          <div class="special-body">
+            <div class="special-topline">
+              <div class="special-name">Honey Donut</div>
+              <div class="special-price">₹150</div>
+            </div>
+            <p class="special-desc">
+              Fresh-baked donuts glazed with organic honey and a touch of cinnamon.
+            </p>
+            <div class="special-tag">Warm · Comfort Pick</div>
+          </div>
+        </article>
+      </div>
+      <p class="menu-note">Gummy specials may rotate seasonally — ask our barista for today’s highlights.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section" id="reviews">
+  <h2 class="section-title">Customer Reviews</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Best café in Bettiah! The ambiance is perfect for working and the coffee is exceptional. The gummy latte is my absolute favorite!"</p>
+      <div class="review-author">Priya Sharma</div>
+      <div class="review-date">November 2025</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Love this place! Great WiFi, comfortable seating, and the pastries are always fresh. Perfect spot for meetings or solo work sessions."</p>
+      <div class="review-author">Rahul Verma</div>
+      <div class="review-date">November 2025</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The staff is incredibly friendly and the coffee quality is top-notch. Their bear shake is a must-try! Highly recommend to everyone."</p>
+      <div class="review-author">Anjali Singh</div>
+      <div class="review-date">December 2025</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Gummy Bear Café</h4>
+      <p>A modern café for creators, dreamers, and coffee enthusiasts.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-section">
+      <h4>Membership</h4>
+      <a href="#">Basic</a>
+      <a href="#">Premium</a>
+      <a href="#">Business</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>hello@gummybearcafe.vercel.app</p>
+      <p>Phone: +91 8651960075</p>
+      <p>Supriya Cinema, Bettiah</p>
+      <p>Bihar, India</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Gummy Bear Café. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // Simple tab logic for full menu
+  const tabs = document.querySelectorAll('.menu-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  const select = document.querySelector('.menu-tab-select');
+
+  function activateTab(tabName) {
+    tabs.forEach(tab => {
+      const isActive = tab.dataset.tab === tabName;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    panels.forEach(panel => {
+      panel.classList.toggle('active', panel.dataset.tabPanel === tabName);
+    });
+
+    if (select && select.value !== tabName) {
+      select.value = tabName;
+    }
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      activateTab(tab.dataset.tab);
+    });
+  });
+
+  if (select) {
+    select.addEventListener('change', () => {
+      activateTab(select.value);
+    });
+  }
+</script>
+
+</body>
+</html>
